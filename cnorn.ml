@@ -145,6 +145,7 @@ and expand_line stack dir line =
            if has_suffix body pragma_once_nl then body
            else strip_final_newline body
          in
+         if body <> "" then Buffer.add_char buf '\n';
          Buffer.add_string buf body;
          loop !e)
   in
